@@ -14,34 +14,6 @@ bw.studies.cleaned$genus = factor(bw.studies.cleaned$genus, levels = c("All", "c
                               labels = c("All genera", "Commensal", "Non-commensal","Bacteroides", "Bifidobacterium", "Escherichia", "Campylobacter", "Klebsiella", "Enterococcus", "Enterobacter"))
 
 #plot figure (Bar plot)
-# Between studies
-bw.studies.rates.area = ggplot(bw.studies.cleaned, aes(x = group, y = mean_value, fill = group)) +
-  # Bars with fresh color palette
-  geom_bar(stat = "identity", color = "black") +
-  # Points with matching group color
-  geom_point(aes(color = group), size = 3) +
-  # Line connecting points: thicker, dotted, distinct color
-  geom_line(aes(group = 1), color = "darkgrey", size = 1, linetype = "longdash") +
-  # Facet by genus
-  facet_wrap(~ genus, scales = "free", nrow = 2) +
-  # Updated fill colors for bars
-  scale_fill_manual(values = c("Nairobi" = "#1f78b4",      # blue
-                               "Western Kenya" = "#33a02c", # green
-                               "Between studies" = "#e31a1c")) + # red
-  # Updated color for points
-  scale_color_manual(values = c("Nairobi" = "#1f78b4",
-                                "Western Kenya" = "#33a02c",
-                                "Between studies" = "#e31a1c")) +
-  labs(x = "", y = "Strain-sharing rate", fill = "", color = "", 
-       title = "Between-household strain-sharing") +
-  theme_minimal(base_size = 14) +
-  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
-        axis.text.y = element_text(size = 12),
-        plot.title = element_text(hjust = 0.5),
-        legend.title = element_text(size = 12),
-        legend.text = element_text(size = 10))
-
-
 # Plot only Bifidobacterium
 bw.studies.rates.area.bifi = ggplot(bw.studies.cleaned %>% filter(genus == "Bifidobacterium"), aes(x = group, y = mean_value, fill = group)) +
   # Bars with fresh color palette
@@ -85,7 +57,7 @@ bw.studies.CI.cleaned$genus = factor(bw.studies.CI.cleaned$genus, levels = c("Al
                               labels = c("All genera", "Commensal", "Non-commensal","Bacteroides", "Bifidobacterium", "Escherichia", "Campylobacter", "Klebsiella", "Enterococcus", "Enterobacter"))
 
 
-# Plot only Bifidobacterium with CI (Fig S12)
+# Plot only Bifidobacterium with CI (Fig S7)
 bw.studies.rates.area.bifi.CI = ggplot(bw.studies.CI.cleaned %>% filter(genus == "Bifidobacterium"), aes(x = group, y = mean_value, fill = group)) +
   # Bars with fresh color palette
   geom_bar(stat = "identity", color = "black") +

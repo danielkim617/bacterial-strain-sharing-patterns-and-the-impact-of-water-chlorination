@@ -101,6 +101,8 @@ prev.all.fig = ggplot(prevalence.all, aes(x = organism, y = prevalence, fill = a
 
 #Save into a file
 ggsave(file.path(here::here(),"data/figures/prev.all.fig.pdf"), dpi = 300, scale = 0.3, width = 500, height = 550, units = "mm", plot = prev.all.fig)
+# Save plotted data (Figure 2E)
+write.csv(prevalence.all, file.path(here::here(), "data/stats/fig2E_prevalence.csv"), row.names = F)
 
 
 ## Comparison of the number of strains

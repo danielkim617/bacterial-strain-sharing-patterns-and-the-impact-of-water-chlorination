@@ -1,4 +1,3 @@
-# Figure 3C
 source(file.path(here::here(),"0-config.R"))
 #Load data
 load(file = file.path(here::here(), "data/all.pairs.bet.age.mat.RData"))
@@ -92,7 +91,7 @@ rural_age_pair_mat  = age_sharing_fig(rural.all.pairs.bet.age.mat1 %>% filter(ge
 rural_age_pair_mat.path  = age_sharing_fig(rural.all.pairs.bet.age.mat1 %>% filter(genus == "Non-commensal")) + labs(title = "WASH B (rural)")
 rural_age_pair_mat.comm  = age_sharing_fig(rural.all.pairs.bet.age.mat1 %>% filter(genus == "Commensal")) + labs(title = "WASH B (rural)")
 
-#Save into files
+#Save into files (Figure 3C)
 ggsave(file.path(here::here(),"data/figures/urban_age_pair_mat.pdf"), dpi = 300, scale = 0.3, width = 600, height = 500, units = "mm", plot = urban_age_pair_mat)
 ggsave(file.path(here::here(),"data/figures/rural_age_pair_mat.pdf"), dpi = 300, scale = 0.2, width = 600, height = 500, units = "mm", plot = rural_age_pair_mat)
 ggsave(file.path(here::here(),"data/figures/All_age_pair_mat.pdf"), dpi = 300, scale = 0.3, width = 900, height = 900, units = "mm", plot = ggarrange(urban_age_pair_mat.path, urban_age_pair_mat.comm, rural_age_pair_mat.path, rural_age_pair_mat.comm))
@@ -293,7 +292,7 @@ for (i in c("Overall", "Water", "Control")) {
 
 # None of the test results were significant for Child - Child vs. Mother - Child strain-sharing
 
-#Save into files
+#Save into files (Extended Data Fig 6)
 ggsave(file.path(here::here(),"data/figures/urban.all.pairs.wit.tab.fig.pdf"), dpi = 300, scale = 0.3, width = 600, height = 500, units = "mm", plot = urban.all.pairs.wit.tab.fig)
 
 

@@ -350,6 +350,9 @@ mash.rural.plot.age = mash.umap.rural.plot.table %>%
 ggarrange(mash.rural.plot.age, mash.urban.plot.age) # Figure 2A
 # Save
 ggsave(file.path(here::here(),"data/figures/mash.plot.bystudy.age.pdf"), dpi = 300, scale = 0.3, width = 1000, height = 300, units = "mm", plot = ggarrange(mash.rural.plot.age, mash.urban.plot.age))
+# Save plotted data (Figure 2A)
+write.csv(mash.umap.rural.plot.table, file.path(here::here(), "data/stats/fig2A_mash_umap_rural.csv"), row.names = F)
+write.csv(mash.umap.urban.plot.table, file.path(here::here(), "data/stats/fig2A_mash_umap_urban.csv"), row.names = F)
 
 # Urban
 # Statistical testing

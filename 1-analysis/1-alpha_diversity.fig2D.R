@@ -134,6 +134,10 @@ Pre_Bac.area = ggplot(Kraken.gen.ratio[Kraken.gen.ratio$Age_group %in% c("19 - 3
 
 # Save into a file
 ggsave(file.path(here::here(),"data/figures/Pre_Bac_area.pdf"), dpi = 300, scale = 0.3, width = 700, height = 400, units = "mm", plot = ggarrange(Pre_Bac.area, align = c("hv"), nrow=1))
+# Save plotted data (Figure 2D)
+Kraken.gen.ratio[Kraken.gen.ratio$Age_group %in% c("19 - 30 months", "> 30 months"),] %>%
+  mutate(log2_Prevotella_Bacteroides = log2(`Prevotella/Bacteroides`)) %>%
+  write.csv(file.path(here::here(), "data/stats/fig2D_Prevotella_Bacteroides_ratio.csv"), row.names = F)
 
 #Comparison between urban and rural areas
 genus.ratio.stat.area = data.frame(matrix(ncol=7))

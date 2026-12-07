@@ -1,4 +1,4 @@
-# Figure S6
+# Fig S5
 source(file.path(here::here(),"0-config.R"))
 #Load source data
 wit.bet.test.filter = read.csv(file.path(here::here(), "data/stats/wit.bet.test.filter.csv"))

@@ -53,14 +53,6 @@ urban_cols <- c(
 
 prop.strain_sharing.urban = prop.strain_sharing[, urban_cols] %>% filter(!is.na(urban_sharing_pairs_dist_median))
 
-# prop.strain_sharing.urban = prop.strain_sharing %>% select(c("strain", "urban_sharing_pairs", "0 - 19 months / 0 - 19 months", "19 - 30 months / 19 - 30 months", "> 30 months / > 30 months", 
-#                                                              "Adults > 15 years / Adults > 15 years", "0 - 19 months / 19 - 30 months", "> 30 months / 0 - 19 months", "0 - 19 months / Adults > 15 years",
-#                                                              "> 30 months / 19 - 30 months", "19 - 30 months / Adults > 15 years", "> 30 months / Adults > 15 years",
-#                                                              "0 - 19 months / 0 - 19 months_rate", "19 - 30 months / 19 - 30 months_rate", "> 30 months / > 30 months_rate", 
-#                                                              "Adults > 15 years / Adults > 15 years_rate", "0 - 19 months / 19 - 30 months_rate", "> 30 months / 0 - 19 months_rate", "0 - 19 months / Adults > 15 years_rate",
-#                                                              "> 30 months / 19 - 30 months_rate", "19 - 30 months / Adults > 15 years_rate", "> 30 months / Adults > 15 years_rate",
-#                                                              "urban_all_pairs", "urban_sharing_rate","urban_sharing_pairs_dist_median", "urban_all_pairs_dist_median", "urban_dist_p"))  %>% filter(!is.na(urban_sharing_pairs_dist_median))
-
 prop.strain_sharing.urban.m = prop.strain_sharing.urban %>% select("strain", "urban_sharing_rate","0 - 19 months / 0 - 19 months_rate", "19 - 30 months / 19 - 30 months_rate", "> 30 months / > 30 months_rate", 
                                                                    "Adults > 15 years / Adults > 15 years_rate", "0 - 19 months / 19 - 30 months_rate", "> 30 months / 0 - 19 months_rate", "0 - 19 months / Adults > 15 years_rate",
                                                                    "> 30 months / 19 - 30 months_rate", "19 - 30 months / Adults > 15 years_rate", "> 30 months / Adults > 15 years_rate") %>% melt()
@@ -87,11 +79,7 @@ rural_cols <- c(
 )
 
 prop.strain_sharing.rural = prop.strain_sharing[, rural_cols] %>% filter(!is.na(rural_sharing_pairs_dist_median))
-                                                
-# prop.strain_sharing.rural = prop.strain_sharing %>% select(c("strain", "rural_sharing_pairs", "19 - 30 months / 19 - 30 months_r", "> 30 months / > 30 months_r" , "> 30 months / 19 - 30 months_r",
-#                                                              "19 - 30 months / 19 - 30 months_r_rate", "> 30 months / > 30 months_r_rate" , "> 30 months / 19 - 30 months_r_rate",
-#                                                              "rural_all_pairs", "rural_sharing_rate", "rural_sharing_pairs_dist_median", "rural_all_pairs_dist_median", "rural_dist_p")) %>% filter(!is.na(rural_sharing_pairs_dist_median))
-
+                                  
 
 prop.strain_sharing.rural.m = prop.strain_sharing.rural %>% select("strain", "rural_sharing_rate", "19 - 30 months / 19 - 30 months_r_rate", "> 30 months / > 30 months_r_rate" , "> 30 months / 19 - 30 months_r_rate") %>% melt()
 
@@ -192,8 +180,9 @@ p2 <- ggplot(
   labs(title = "Nairobi", x = NULL, y = NULL, fill = "Strain-sharing pairs (%)")
 
 # 4) arrange them side by side with a single shared legend
-urban.heatmap = grid.arrange(p1, p2, ncol = 2) # Figure S7
+urban.heatmap = grid.arrange(p1, p2, ncol = 2) # Ext Fig Data 2
 
+write.table(prop.strain_sharing.all.m, file.path(here::here(), "data/prop.strain_sharing.all.m.tsv"), sep = "\t", row.names = F, col.names = T, quote = F)
 
 # Rural
 val_range_rural <- range(prop.strain_sharing.all.m %>% filter(area == "rural") %>% pull(value), na.rm = TRUE)
@@ -330,6 +319,15 @@ Bact_tree <- ape::read.tree(file.path(here::here(),"data/tree/bacteroides.tre"))
 Entc_tree <- ape::read.tree(file.path(here::here(),"data/tree/enterococcus.tre"))
 Esch_tree <- ape::read.tree(file.path(here::here(),"data/tree/ecoli_new.tre"))
 Camp_MAG_tree <- ape::read.tree(file.path(here::here(),"data/tree/Camp_MAG.tre"))
+
+Bifi_tree <- ape::read.tree(file.path(here::here(),"data/tree/bifidobacterium.tre"))
+Bact_tree <- ape::read.tree(file.path(here::here(),"data/tree/bacteroides.tre"))
+Entc_tree <- ape::read.tree(file.path(here::here(),"data/tree/enterococcus.tre"))
+Esch_tree <- ape::read.tree(file.path(here::here(),"data/tree/ecoli_new.tre"))
+Camp_MAG_tree <- ape::read.tree(file.path(here::here(),"data/tree/Camp_MAG.tre"))
+
+
+
 #
 Bifi_tree$tip.label = gsub("Bifi_", "Bifidobacterium ", Bifi_tree$tip.label)
 Bifi_tree$tip.label = gsub("_", " ", Bifi_tree$tip.label)
@@ -507,6 +505,13 @@ rural.all.pairs = readRDS(file.path(here::here(), "data/rural.all.pairs.rds"))
 R21_sample_list.rural = readRDS(file.path(here::here(), "data/R21_sample_list.rural.rds"))
 R21_sample_list.urban = readRDS(file.path(here::here(), "data/R21_sample_list.urban.rds"))
 
+# Heatmaps for within household sharing
+urban.all.pairs = readRDS(file.path(here::here(), "data/urban.all.pairs.rds"))
+rural.all.pairs = readRDS(file.path(here::here(), "data/rural.all.pairs.rds"))
+R21_sample_list.rural = readRDS(file.path(here::here(), "data/R21_sample_list.rural.rds"))
+R21_sample_list.urban = readRDS(file.path(here::here(), "data/R21_sample_list.urban.rds"))
+
+
 # Add Age_group information
 urban.all.pairs[,"sample1_Age_group"] = R21_sample_list.urban[match(urban.all.pairs$sample1, R21_sample_list.urban$sample_id), c("Age_group")] 
 urban.all.pairs[,"sample2_Age_group"] = R21_sample_list.urban[match(urban.all.pairs$sample2, R21_sample_list.urban$sample_id), "Age_group"]
@@ -566,18 +571,7 @@ prop.strain_sharing.all.within.m$strain = gsub("_", " ", prop.strain_sharing.all
 # Change to percent scale
 prop.strain_sharing.all.within.m$value = prop.strain_sharing.all.within.m$value*100
 prop.strain_sharing.all.within.m <- prop.strain_sharing.all.within.m %>% mutate(value = na_if(value, 0))
-
-# Age_group_pair
-# > 30 months / > 30 months        > 30 months / 0 - 19 months       > 30 months / 19 - 30 months    > 30 months / Adults > 15 years 
-# 24                                 27                                 15                                 88 
-# 0 - 19 months / 0 - 19 months     0 - 19 months / 19 - 30 months  0 - 19 months / Adults > 15 years 19 - 30 months / Adults > 15 years 
-# 1                                  3                                 42                                 25 
-
-# rural.all.pairs %>% filter(HH_type == "Within") %>% select(Age_group_pair) %>% table
-# Age_group_pair
-# > 30 months / 19 - 30 months 19 - 30 months / 19 - 30 months 
-# 116                               1 
-
+                        1 
 # Plot figures
 # 1) compute the overall range of your 'value' column
 val_range_urban <- range(prop.strain_sharing.all.within.m %>% filter(area == "urban", !(variable %in% c("Younger child - Younger child", "Yonger child - Child"))) %>% pull(value), na.rm = TRUE)

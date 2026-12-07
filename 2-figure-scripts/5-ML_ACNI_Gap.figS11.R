@@ -1,4 +1,4 @@
-# Fig S16
+# Fig S11
 source(file.path(here::here(),"0-config.R"))
 #Load the output from ML strain sharing calls
 ML_test=read.table(file.path(here::here(), "data/StrainGE_ML/ML_Esch_Bact_Camp_Bifi_Camp_MAG_Kleb_Entb_Entc.tsv"), header = T, sep = "\t")
